@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlatform | Login</title>
+  <link rel="stylesheet" href="{% static 'login.css' %}">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  {% if messages %}
+    <div class="messages" style="position: fixed; top: 20px; right: 20px; z-index: 10000;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" style="padding: 10px; margin: 5px; color: white; border-radius: 5px; {% if message.tags == 'error' %}background: red;{% else %}background: green;{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="container">
+    <!-- Authority -->
+    <div class="role-card" data-role="authority">
+      <h3>🏢 Authority</h3>
+      <p>Manage tasks, assign work, monitor progress</p>
+      <form class="login-form" method="POST" action="{% url 'core:login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="role" value="authority">
+        <input type="text" name="username" placeholder="Username or Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="login-btn" data-target="authority">Login as Authority</button>
+        <button type="button" class="back-btn">Back</button>
+      </form>
+    </div>
+
+    <!-- Professor -->
+    <div class="role-card" data-role="professor">
+      <h3>👨‍🏫 Professor</h3>
+      <p>Create quizzes, share resources, guide students</p>
+      <form class="login-form" method="POST" action="{% url 'core:login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="role" value="professor">
+        <input type="text" name="username" placeholder="Username or Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="profDept" id="profDept" required>
+          <option value="">Select Department *</option>
+          <option>Computer Science</option>
+          <option>Information Technology</option>
+          <option>Electronics</option>
+          <option>Electrical</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+          <option>Biotechnology</option>
+          <option>Business Administration</option>
+          <option>Commerce</option>
+          <option>Economics</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Pharmacy</option>
+          <option>Medical</option>
+          <option>Agriculture</option>
+          <option>Law</option>
+          <option>Arts</option>
+          <option>Education</option>
+          <option>Other</option>
+        </select>
+        <button type="submit" class="login-btn" data-target="professor">Login as Professor</button>
+        <button type="button" class="back-btn">Back</button>
+      </form>
+    </div>
+
+    <!-- Student -->
+    <div class="role-card" data-role="student">
+      <h3>🎓 Student</h3>
+      <p>Get alerts, attempt quizzes, track progress</p>
+      <form class="login-form" method="POST" action="{% url 'core:login' %}">
+        {% csrf_token %}
+        <input type="hidden" name="role" value="student">
+        <input type="text" name="username" placeholder="Username or Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="studDept" id="studDept" required>
+          <option value="">Select Department *</option>
+          <option>Computer Science</option>
+          <option>Information Technology</option>
+          <option>Electronics</option>
+          <option>Electrical</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+          <option>Biotechnology</option>
+          <option>Business Administration</option>
+          <option>Commerce</option>
+          <option>Economics</option>
+          <option>Mathematics</option>
+          <option>Physics</option>
+          <option>Chemistry</option>
+          <option>Pharmacy</option>
+          <option>Medical</option>
+          <option>Agriculture</option>
+          <option>Law</option>
+          <option>Arts</option>
+          <option>Education</option>
+          <option>Other</option>
+        </select>
+        <button type="submit" class="login-btn" data-target="student">Login as Student</button>
+        <button type="button" class="back-btn">Back</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="{% static 'login.js' %}"></script>
+</body>
+</html>

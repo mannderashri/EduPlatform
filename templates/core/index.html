@@ -1,0 +1,143 @@
+{%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EduPlatform | Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style1.css' %}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+
+  <!-- Logo -->
+  <div class="logo">
+    <h1 class="logo">EduPlatform</h1>
+  </div>
+
+  <!-- Mobile Menu Button -->
+  <div class="menu-toggle">☰</div>
+
+  <!-- Navbar Links -->
+  <ul class="nav-links">
+
+    <li><a href="#hero">Home</a></li>
+
+    <!-- Dropdown -->
+    <li class="dropdown">
+      <a href="#">About</a>
+      <ul class="dropdown-menu">
+        <li><a href="#authority-section">Authority</a></li>
+        <li><a href="#professor-section">Professor</a></li>
+        <li><a href="#student-section">Student</a></li>
+      </ul>
+    </li>
+
+    <li><a href="#contact-section">Contact</a></li>
+
+    <li><a href="login" class="btn-nav">Login</a></li>
+
+  </ul>
+</nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <h1>Welcome to EduPlatform</h1>
+      <p>Smart academic assistant for Authorities, Professors, and Students</p>
+    </div>
+
+    <!-- Role Options -->
+    <div class="role-options">
+      <a href="#authority-section" class="role-card">🏢 <span>Authority</span>
+        <p>Manage workload, assign tasks, and monitor progress</p>
+      </a>
+      <a href="#professor-section" class="role-card">👨‍🏫 <span>Professor</span>
+        <p>Create quizzes, share materials, and guide students</p>
+      </a>
+      <a href="#student-section" class="role-card">🎓 <span>Student</span>
+        <p>Receive alerts, attempt quizzes, track performance</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Roles Info Sections -->
+  <section class="roles-info-container">
+    <div id="authority-section" class="role-info-card">
+      <div class="role-img"><img src="{% static 'authority.094Z.png' %}" alt="Authority"></div>
+      <div class="role-text">
+        <h2>Authority</h2>
+        <p>Authorities oversee the academic and administrative workflow of the platform. They can manage professors, assign tasks, monitor student progress, and ensure timely completion of academic activities. They are responsible for maintaining quality, approving content shared by professors, generating reports, and analyzing overall performance. Authorities can also manage notifications and deadlines, ensuring that the platform remains organized and efficient.</p>
+      </div>
+    </div>
+
+    <div id="professor-section" class="role-info-card">
+      <div class="role-img"><img src="{% static 'professor.937Z.png' %}" alt="Professor"></div>
+      <div class="role-text">
+        <h2>Professor</h2>
+        <p>Professors create and manage learning content for students. They can design quizzes, upload study materials, track student progress, and provide feedback. Professors are responsible for guiding students academically, communicating updates, and creating interactive learning experiences. They also collaborate with authorities for approvals and to ensure smooth academic workflow.</p>
+      </div>
+    </div>
+
+    <div id="student-section" class="role-info-card">
+      <div class="role-img"><img src="{% static 'students.969Z.png' %}" alt="Student"></div>
+      <div class="role-text">
+        <h2>Student</h2>
+        <p>Students access learning materials, attempt quizzes, track their progress, and receive alerts about deadlines or new content. They can interact with professors for guidance, view results, and maintain their academic profile. Students are encouraged to stay engaged with the platform to maximize their learning potential.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact-section" class="contact">
+    <h2>Contact Us</h2>
+    <p>If you have any queries, suggestions, or need support, feel free to reach out to us:</p>
+    <ul>
+      <li>Email: support@eduplatform.com</li>
+      <li>Phone: +91 12345 67890</li>
+      <li>Address: 123, EduPlatform Street, Ahmedabad, India</li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 EduPlatform | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a> </p>
+  </footer>
+
+  <!-- Smooth Scroll JS -->
+  <script>
+    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+    
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e){
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        const topPos = target.offsetTop - navbarHeight - 10;
+        window.scrollTo({top: topPos, behavior: 'smooth'});
+      });
+    });
+
+    // Animate role cards on scroll
+    const cards = document.querySelectorAll('.role-info-card');
+    window.addEventListener('scroll', () => {
+      cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+          card.classList.add('show');
+        }
+      });
+    });
+
+    const toggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  toggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+  </script>
+
+</body>
+</html>

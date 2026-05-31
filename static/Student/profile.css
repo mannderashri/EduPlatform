@@ -1,0 +1,300 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('profile.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+}
+.navbar .logo { font-size: 1.5rem; font-weight: 700; }
+.navbar ul { display: flex; gap: 25px; list-style: none; }
+.navbar ul li a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar ul li a:hover,
+.navbar ul li a.active { color: #ffd700; font-weight: 700; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 120px 20px 60px 20px;
+  color: #fff;
+}
+.header h1 { font-size: 48px; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+.header p { font-size: 20px; text-shadow: 1px 1px 6px rgba(0,0,0,0.5); }
+
+/* Profile Section */
+.profile-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* Blurred Card */
+.profile-card {
+  display: flex;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  padding: 30px;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 800px;
+  width: 100%;
+  color: #fff;
+}
+
+/* Profile Image */
+.profile-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.profile-image img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffd700;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.profile-image input[type="file"] { cursor: pointer; }
+
+/* Profile Details */
+.profile-details { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; align-items: center; gap: 10px; position: relative; }
+.field label { width: 120px; font-weight: 600; color: #fff; }
+.field span { flex: 1; padding: 8px 12px; background: rgba(255,255,255,0.15); border-radius: 8px; }
+.field input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  display: none;
+}
+
+/* Edit icon */
+.field .edit-btn {
+  cursor: pointer;
+  color: #ffd700;
+  transition: 0.3s;
+}
+.field .edit-btn:hover { color: #00ffcc; transform: scale(1.1); }
+
+.hidden { display: none; }
+
+/* Save button */
+#saveBtn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#saveBtn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+}
+
+/* =================== Responsive Design =================== */
+
+/* For screens ≤ 1068px (Laptops & Tablets Landscape) */
+@media (max-width: 1068px) {
+  .navbar {
+    padding: 12px 30px;
+  }
+
+  .navbar ul {
+    gap: 18px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+  }
+
+  .header p {
+    font-size: 18px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    gap: 25px;
+  }
+
+  .profile-image img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+
+  .field label {
+    width: 110px;
+    font-size: 15px;
+  }
+
+  #saveBtn {
+    font-size: 15px;
+  }
+}
+
+/* For screens ≤ 768px (Tablets Portrait & Small Laptops) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 20px;
+    text-align: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header {
+    padding: 100px 15px 40px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .profile-card {
+    padding: 20px;
+  }
+
+  .profile-image img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .field {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .field label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+
+  .field span,
+  .field input {
+    width: 100%;
+  }
+
+  #saveBtn {
+    width: 100%;
+    padding: 10px;
+  }
+}
+
+/* For screens ≤ 480px (Mobile Devices) */
+@media (max-width: 480px) {
+  .navbar ul {
+    gap: 8px;
+  }
+
+  .navbar ul li a {
+    font-size: 14px;
+  }
+
+  .header {
+    padding: 90px 10px 30px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .profile-card {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .profile-image img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .field label {
+    font-size: 14px;
+  }
+
+  .field span,
+  .field input {
+    font-size: 14px;
+    padding: 7px 10px;
+  }
+
+  #saveBtn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 13px;
+  }
+}

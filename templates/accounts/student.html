@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="{% static 'Student/student.css' %}">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:student_redirect' %}" class="active">Dashboard</a></li>
+      <li><a href="{% url 'accounts:student_announcements' %}">Announcements</a></li>
+      <li><a href="{% url 'accounts:student_materials' %}">Materials</a></li>
+      <li><a href="{% url 'accounts:student_tasks' %}">Tasks</a></li>
+      <li><a href="{% url 'accounts:student_submissions' %}">Submit Projects</a></li>
+      <li><a href="{% url 'accounts:student_profile' %}" >Profile</a></li>
+      <li><a href="{% url 'accounts:student_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="header">
+    <h1>Welcome, Student</h1>
+    <p>Stay updated with announcements, study materials, tasks, and project submissions.</p>
+  </header>
+
+  <!-- Cards Section -->
+  <section class="cards-container">
+    <div class="card">
+      <h2>Announcements</h2>
+      <p>Check latest notices from professors and authority</p>
+      <button onclick="window.location.href='{% url 'accounts:student_announcements' %}'">View</button>
+    </div>
+    <div class="card">
+      <h2>Materials</h2>
+      <p>Download study notes and resources</p>
+      <button onclick="window.location.href='{% url 'accounts:student_materials' %}'">View</button>
+    </div>
+    <div class="card">
+      <h2>Tasks</h2>
+      <p>See assigned quizzes, homework, and projects</p>
+      <button onclick="window.location.href='{% url 'accounts:student_tasks' %}tasks'">View</button>
+    </div>
+    <div class="card">
+      <h2>Submit Project</h2>
+      <p>Upload your project files for review</p>
+      <button onclick="window.location.href='{% url 'accounts:student_submissions' %}projects'">Submit</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+  <script src="{% static 'Student/student.js' %}"></script>
+</body>
+</html>

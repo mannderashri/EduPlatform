@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports</title>
+<link rel="stylesheet" href="{% static 'authority/reports.css' %}">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">EduPlatform</div>
+  <ul>
+    <li><a href="{% url 'accounts:authority_redirect' %}">Dashboard</a></li>
+    <li><a href="{% url 'accounts:authority_taskswork' %}">Tasks & Work</a></li>
+    <li><a href="{% url 'accounts:authority_announcements' %}">Announcement</a></li>
+    <li><a href="{% url 'accounts:authority_reports' %}" class="active">Reports</a></li>
+    <li><a href="{% url 'accounts:authority_admission' %}">Admission</a></li>
+    <li><a href="{% url 'accounts:authority_profile' %}" >Profile</a></li>
+    <!-- Logout with confirmation -->
+    <li><a href="{% url 'accounts:authority_logout' %}" id="logoutBtn">Logout</a></li>
+  </ul>
+</nav>
+
+<header class="header">
+  <h1>Reports</h1>
+  <p>View overall task completion and generate performance reports.</p>
+</header>
+
+<section class="content">
+  <div class="card table-wrapper">
+    <h2>Task Reports</h2>
+    <table id="reportTable">
+      <thead>
+        <tr>
+          <th>Task Title</th>
+          <th>Description</th>
+          <th>Assigned To</th>
+          <th>Status & Progress</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Summary</h2>
+    <p id="summaryText"></p>
+  </div>
+</section>
+
+<footer>
+   <p>EduPlatform &copy; 2025 | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a></p>
+</footer>
+
+<script src="{% static 'authority/reports.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+/* Reset */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('task.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li a,
+.navbar ul li summary {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar ul li a:hover,
+.navbar ul li summary:hover {
+  color: #ffeb3b;
+}
+
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* ================= Dropdown (Smooth Linear Animation) ================= */
+.navbar ul li details {
+  position: relative;
+}
+
+.navbar ul li details summary {
+  list-style: none;
+}
+
+.navbar ul li details summary::after {
+  content: " ▾";
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.navbar ul li details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown container */
+.navbar ul li details ul {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  min-width: 180px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Show dropdown when open */
+.navbar ul li details[open] ul {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.navbar ul li details ul li a {
+  padding: 8px 16px;
+  display: block;
+  font-weight: 500;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.navbar ul li details ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #ffeb3b;
+  border-radius: 6px;
+}
+/* Push page content down so navbar doesn't cover it */
+body {
+  padding-top: 70px; /* adjust height according to navbar height */
+}
+
+.header {
+  text-align: center;
+  padding: 120px 20px 40px 20px;
+}
+
+.header h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.header p {
+  font-size: 18px;
+  color: #ccc;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 90%;
+  max-width: 600px;
+  margin: 20px auto;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  z-index: 1;
+  position: relative;
+}
+
+.form-container label {
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-container select,
+.form-container input[type="text"],
+.form-container textarea,
+.form-container input[type="date"] {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1.5px solid #444;
+  background: rgba(30, 30, 40, 0.85);
+  color: #ffeb3b;
+  font-weight: 600;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 6px;
+  width: 100%;
+  transition: border 0.3s, background 0.3s;
+  box-sizing: border-box;
+}
+
+.form-container select:focus,
+.form-container input[type="text"]:focus,
+.form-container textarea:focus,
+.form-container input[type="date"]:focus {
+  border: 1.5px solid #ffeb3b;
+  background: rgba(40, 40, 56, 1);
+}
+
+.form-container textarea {
+  resize: vertical;
+  height: 80px;
+}
+
+.form-container input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.25) sepia(1) hue-rotate(45deg);
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+#assignBtn {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 6px;
+}
+
+#assignBtn:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+#assignmentList {
+  list-style: none;
+  width: 90%;
+  max-width: 600px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1;
+  position: relative;
+}
+
+#assignmentList li {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #fff;
+}
+
+#assignmentList li span.title {
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffeb3b;
+}
+
+#assignmentList li span.type {
+  font-weight: 600;
+  font-size: 14px;
+  color: #feb47b;
+}
+
+#assignmentList li span.dept {
+  font-size: 13px;
+  color: #2196f3;
+}
+
+#assignmentList li span.desc {
+  font-size: 14px;
+  color: #ccc;
+}
+
+#assignmentList li span.deadline {
+  font-size: 12px;
+  color: #aaa;
+}
+
+#assignmentList li .actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+#assignmentList li .actions button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+}
+
+#assignmentList li .actions button.delete {
+  background: #ff4d4f;
+}
+
+#assignmentList li .actions button.delete:hover {
+  background: #ff1a1c;
+}
+
+#assignmentList li .actions button.edit {
+  background: #2196f3;
+}
+
+#assignmentList li .actions button.edit:hover {
+  background: #1976d2;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+  z-index: 1;
+  position: relative;
+}
+
+/* ================= Responsive Design ================= */
+
+/* Large screens and small laptops (≤1024px) */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 40px;
+    flex-wrap: wrap;
+  }
+
+  .navbar ul {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 100px 20px 50px 20px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+  }
+
+  .form-container,
+  #assignmentList {
+    width: 92%;
+  }
+
+  #assignmentList li {
+    padding: 12px 16px;
+  }
+}
+
+/* Tablets and medium devices (≤768px) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 25px;
+    gap: 10px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .header {
+    padding: 90px 15px 40px 15px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .form-container,
+  #assignmentList {
+    width: 95%;
+  }
+
+  #assignmentList li {
+    padding: 12px;
+  }
+
+  .form-container input,
+  .form-container textarea,
+  .form-container select {
+    font-size: 13px;
+  }
+
+  #assignBtn {
+    font-size: 14px;
+  }
+}
+
+/* ================= Responsive Design ================= */
+
+/* Large screens and small laptops (≤1068px) */
+@media (max-width: 1068px) {
+  .navbar {
+    padding: 15px 40px;
+    flex-wrap: wrap;
+  }
+
+  .navbar ul {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 100px 20px 50px 20px;
+  }
+
+  .header h1 {
+    font-size: 38px;
+  }
+
+  .form-container,
+  #assignmentList {
+    width: 92%;
+  }
+
+  #assignmentList li {
+    padding: 12px 16px;
+  }
+
+  .form-container input,
+  .form-container textarea,
+  .form-container select {
+    font-size: 14px;
+  }
+}
+
+/* Tablets and medium devices (≤768px) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 25px;
+    gap: 10px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .header {
+    padding: 90px 15px 40px 15px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .form-container,
+  #assignmentList {
+    width: 95%;
+  }
+
+  #assignmentList li {
+    padding: 12px;
+  }
+
+  .form-container input,
+  .form-container textarea,
+  .form-container select {
+    font-size: 13px;
+  }
+
+  #assignBtn {
+    font-size: 14px;
+  }
+}
+
+/* Mobile devices (≤480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .navbar .logo {
+    font-size: 1.3rem;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header {
+    padding: 80px 10px 30px 10px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  .form-container,
+  #assignmentList {
+    width: 100%;
+    padding: 15px;
+  }
+
+  #assignmentList li {
+    font-size: 14px;
+  }
+
+  #assignmentList li span.title {
+    font-size: 16px;
+  }
+
+  #assignmentList li .actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #assignmentList li .actions button {
+    width: 100%;
+    padding: 8px;
+  }
+
+  footer {
+    font-size: 14px;
+    padding: 15px 10px;
+  }
+}

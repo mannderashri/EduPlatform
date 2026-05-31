@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlatform | Student Concerns</title>
+  <link rel="stylesheet" href="{% static 'authority/authority.css' %}">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:authority_redirect' %}">Dashboard</a></li>
+      <li><a href="{% url 'accounts:authority_taskswork' %}">Tasks & Work</a></li>
+      <li><a href="{% url 'accounts:authority_announcements' %}">Announcement</a></li>
+      <li><a href="{% url 'accounts:authority_reports' %}">Reports</a></li>
+      <li><a href="{% url 'accounts:authority_admission' %}">Admission</a></li>
+      <li><a href="{% url 'accounts:authority_concerns' %}" class="active">Concerns</a></li>
+      <li><a href="{% url 'accounts:authority_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:authority_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1>Student Concerns</h1>
+    <p>View and manage student concerns and complaints</p>
+  </header>
+
+  <section class="cards-container">
+    {% for concern in concerns %}
+      <div class="card" style="text-align:left;">
+        <h3>{{ concern.title }}</h3>
+        <p>{{ concern.message }}</p>
+        <small>From: {{ concern.student.name }} ({{ concern.student.department.name }})</small><br>
+        <small>Status: <span style="color:{% if concern.status == 'resolved' %}green{% else %}orange{% endif %}\">{{ concern.status|upper }}</span></small><br>
+        <span style="font-size:12px;color:#666;">{{ concern.created_at|date:"M d, Y H:i" }}</span>
+      </div>
+    {% empty %}
+      <p style="text-align:center;color:#888;padding:20px;">No concerns yet</p>
+    {% endfor %}
+  </section>
+
+  <footer>
+    <p>EduPlatform &copy; 2025 | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a></p>
+  </footer>
+
+  <script src="{% static 'authority/authority.js' %}"></script>
+</body>
+</html>

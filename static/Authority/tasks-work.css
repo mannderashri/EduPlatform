@@ -1,0 +1,388 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body & Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(rgba(20, 24, 38, 0.45), rgba(20, 24, 38, 0.48)), /* subtle dark overlay */
+    url('tasks-work.png') no-repeat center center/cover;
+  background-size: cover;
+  position: relative;
+  color: #fff;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(20, 24, 38, 0.30); /* subtle, not too dark */
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 2;
+}
+
+.navbar .logo { font-size: 24px; font-weight: bold; }
+.navbar ul { display: flex; list-style: none; gap: 25px; }
+.navbar ul li a { color: #fff; font-weight: 600; text-decoration: none; transition: 0.3s; }
+.navbar ul li a.active,
+.navbar ul li a:hover { color: #ffeb3b; }
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 60px 20px 40px 20px;
+  z-index: 2;
+  position: relative;
+}
+.header h1 { font-size: 36px; margin-bottom: 10px; }
+.header p { font-size: 18px; opacity: 0.9; }
+
+/* Tasks Section - centered */
+.task-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+/* Card / Form */
+.card {
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 40px 30px;
+  width: 100%;
+  max-width: 900px;            /* wide card */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+  margin: 0 auto;
+  text-align: center;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  color: #42d4ff;
+}
+
+/* Expanded Form */
+.card form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 700px;
+  align-items: center;
+}
+
+.card input,
+.card textarea,
+.card select {
+  padding: 16px 22px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.card input::placeholder,
+.card textarea::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+.card button {
+  padding: 16px 34px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7e5f, #feb47b);
+  transition: all 0.3s;
+  font-size: 16px;
+}
+
+.card button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+/* Styling for select element and options for better visibility */
+.card select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: none;
+  padding: 16px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.card select::-ms-expand {
+  display: none;
+}
+
+/* Dropdown menu options styling */
+.card select option {
+  background-color: rgba(20, 24, 38, 0.95); /* dark background for options */
+  color: #fff;                              /* white text */
+  padding: 8px 12px;
+}
+
+.card select option:hover,
+.card select option:focus {
+  background-color: #ffeb3b; /* highlight color */
+  color: #000;
+}
+
+/* Optional: styling for radio buttons or checkboxes if present */
+input[type="radio"], input[type="checkbox"] {
+  accent-color: #ffeb3b;
+}
+
+/* Table Styling */
+.table-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  margin-top: 18px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th, table td {
+  padding: 14px 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  text-align: left;
+  color: #fff;
+}
+table th { background: rgba(37,117,252,0.6); font-weight: 600; }
+table tbody tr:hover { background: rgba(255,255,255,0.1); }
+
+/* Status Labels & Progress */
+.status-label {
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: inline-block;
+  min-width: 80px;
+  text-align: center;
+}
+.status-label.pending {
+  background: rgba(255, 7, 7, 0.5);
+  color: #856404;
+}
+.status-label.complete {
+  background: rgba(40,167,69,0.5);
+  color: #155724;
+}
+.progress-bar {
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 22px;
+  margin-top: 8px;
+}
+.progress-fill {
+  background: #ffeb3b;
+  height: 100%;
+  width: 0%;
+  transition: width 1s ease;
+  text-align: center;
+  color: #000;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 22px;
+}
+
+/* Table Buttons */
+.update-btn, .delete-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 5px;
+  transition: all 0.3s;
+}
+.update-btn { background: #42d4ff; color: #fff; }
+.update-btn:hover { background: #0061ff; }
+.delete-btn { background: #fc5252; color: #fff; }
+.delete-btn:hover { background: #d93838; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 24px;
+  color: #fff;
+  margin-top: auto;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+/* ----------- 1024px: Laptops / Small Desktops ----------- */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 30px;
+  }
+  .navbar ul {
+    gap: 20px;
+  }
+  .header h1 {
+    font-size: 32px;
+  }
+  .card {
+    max-width: 850px;
+    padding: 35px 25px;
+  }
+  .card form {
+    max-width: 650px;
+  }
+  table th, table td {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+
+/* ----------- 768px: Tablets ----------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    padding: 15px 20px;
+  }
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .header h1 {
+    font-size: 28px;
+  }
+  .header p {
+    font-size: 16px;
+  }
+  .card {
+    max-width: 95%;
+    padding: 25px 20px;
+  }
+  .card form {
+    width: 100%;
+  }
+  .card input,
+  .card textarea,
+  .card select {
+    font-size: 15px;
+    padding: 14px 18px;
+  }
+  table th, table td {
+    font-size: 0.95rem;
+  }
+  .update-btn, .delete-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ----------- 480px: Mobile Phones ----------- */
+@media (max-width: 480px) {
+  body {
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .navbar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 15px;
+  }
+  .navbar .logo {
+    font-size: 20px;
+  }
+  .navbar ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .header h1 {
+    font-size: 24px;
+  }
+  .header p {
+    font-size: 14px;
+  }
+
+  .card {
+    padding: 20px 15px;
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  .card form {
+    gap: 14px;
+  }
+
+  .card input,
+  .card textarea,
+  .card select {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .card button {
+    width: 100%;
+    padding: 14px;
+    font-size: 15px;
+  }
+
+  table th, table td {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+  .update-btn, .delete-btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  footer {
+    font-size: 0.9rem;
+    padding: 18px;
+  }
+}

@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlatform | Authority Dashboard</title>
+  <link rel="stylesheet" href="{% static 'authority/authority.css' %}">
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <nav class="navbar">
+  <div class="logo">EduPlatform</div>
+  <ul>
+    <li><a href="{% url 'accounts:authority_redirect' %}" class="active">Dashboard</a></li>
+    <li><a href="{% url 'accounts:authority_taskswork' %}">Tasks & Work</a></li>
+    <li><a href="{% url 'accounts:authority_announcements' %}">Announcement</a></li>
+    <li><a href="{% url 'accounts:authority_reports' %}">Reports</a></li>
+    <li><a href="{% url 'accounts:authority_admission' %}">Admission</a></li>
+    <li><a href="{% url 'accounts:authority_profile' %}" >Profile</a></li>
+    <!-- Logout with confirmation -->
+    <li><a href="{% url 'accounts:authority_logout' %}" id="logoutBtn">Logout</a></li>
+  </ul>
+</nav>
+
+  <header class="header">
+    <h1>Welcome, Authority</h1>
+    <p>Manage all tasks, assign work, handle announcements, and admit users efficiently.</p>
+  </header>
+
+  <section class="cards-container">
+    <div class="card">
+      <h2>Tasks & Work</h2>
+      <p>Create, update, delete tasks, and assign projects or responsibilities to professors or students.</p>
+      <button onclick="window.location.href='{% url 'accounts:authority_taskswork' %}'">Go</button>
+    </div>
+
+    <div class="card">
+      <h2>Announcement</h2>
+      <p>Post, update, or remove announcements for students and staff.</p>
+      <button onclick="window.location.href='{% url 'accounts:authority_announcements' %}'">Go</button>
+    </div>
+
+    <div class="card">
+      <h2>Reports</h2>
+      <p>Generate reports for analysis and performance evaluation.</p>
+      <button onclick="window.location.href='{% url 'accounts:authority_reports' %}'">Go</button>
+    </div>
+
+    <!-- New Admit Section -->
+    <div class="card">
+      <h2>Manage Student / Professor</h2>
+      <p>Manage all students and professors efficiently.</p>
+      <button onclick="window.location.href='{% url 'accounts:authority_admission' %}'">Go</button>
+    </div>
+
+    <div class="card">
+      <h2>Student Concerns</h2>
+      <p>View and manage student concerns and complaints.</p>
+      <button onclick="window.location.href='{% url 'accounts:authority_concerns' %}'">Go</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>EduPlatform &copy; 2025 | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a></p>
+  </footer>
+
+  <script src="{% static 'authority/authority.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url('bg.png') no-repeat center/cover;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 1;
+  backdrop-filter: blur(4px);
+}
+
+.container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.role-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 40px 30px;
+  width: 220px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.role-card h3 { margin-bottom: 10px; font-size: 20px; color: #fff; }
+.role-card p { font-size: 14px; color: #ddd; }
+.role-card:hover { transform: translateY(-6px) scale(1.03); }
+
+.role-card.active { width: 380px; background: rgba(255,255,255,0.15); }
+
+.login-form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.role-card.active .login-form {
+  opacity: 1;
+  max-height: 500px;
+}
+
+.login-form input,
+.login-form select {
+  margin: 10px 0; 
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 14px;
+}
+
+.login-form input::placeholder,
+.login-form select option[value=""] {
+  color: #ccc;
+}
+
+/* Style select box */
+.login-form select {
+  margin: 10px 0; 
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.1);
+  color: #fff; /* selected value text color */
+  font-size: 14px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 10px 6px;
+}
+
+/* Style dropdown options */
+.login-form select option {
+  background: rgba(0,0,0,0.85); /* dark background for options */
+  color: #fff; /* white text for options */
+}
+
+.login-form input:focus,
+.login-form select:focus {
+  outline: none;
+  border-color: #0061ff;
+  background: rgba(255,255,255,0.15);
+}
+
+.login-form button {
+  margin-top: 15px;
+  padding: 12px;
+  border: none; 
+  border-radius: 8px;
+  font-size: 16px; 
+  font-weight: 600; 
+  color: #fff;
+  background: linear-gradient(135deg, #0061ff, #385154);
+  cursor: pointer; 
+  transition: all 0.3s ease; 
+  letter-spacing: 0.5px;
+}
+
+.login-form button:hover { transform: translateY(-2px) scale(1.02); }
+
+.back-btn {
+  margin-top: 10px; 
+  font-size: 14px; 
+  color: #ff7676;
+  background: none; 
+  border: none; 
+  cursor: pointer; 
+  text-decoration: underline;
+}
+
+.container.expanded .role-card:not(.active) {
+  transform: scale(0.8); 
+  opacity: 0.3;
+}

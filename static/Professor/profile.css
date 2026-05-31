@@ -1,0 +1,358 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('profile.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li a,
+.navbar ul li summary {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar ul li a:hover,
+.navbar ul li summary:hover {
+  color: #ffeb3b;
+}
+
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* ================= Dropdown (Smooth Linear Animation) ================= */
+.navbar ul li details {
+  position: relative;
+}
+
+.navbar ul li details summary {
+  list-style: none;
+}
+
+.navbar ul li details summary::after {
+  content: " ▾";
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.navbar ul li details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown container */
+.navbar ul li details ul {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  min-width: 180px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Show dropdown when open */
+.navbar ul li details[open] ul {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.navbar ul li details ul li a {
+  padding: 8px 16px;
+  display: block;
+  font-weight: 500;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.navbar ul li details ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #ffeb3b;
+  border-radius: 6px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 120px 20px 60px 20px;
+  color: #fff;
+}
+.header h1 { font-size: 48px; margin-bottom: 10px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5); }
+.header p { font-size: 20px; text-shadow: 1px 1px 6px rgba(0,0,0,0.5); }
+
+/* Profile Section */
+.profile-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+/* Blurred Card */
+.profile-card {
+  display: flex;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  padding: 30px;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 800px;
+  width: 100%;
+  color: #fff;
+}
+
+/* Profile Image */
+.profile-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.profile-image img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffd700;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+.profile-image input[type="file"] { cursor: pointer; }
+
+/* Profile Details */
+.profile-details { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.field { display: flex; align-items: center; gap: 10px; position: relative; }
+.field label { width: 120px; font-weight: 600; color: #fff; }
+.field span { flex: 1; padding: 8px 12px; background: rgba(255,255,255,0.15); border-radius: 8px; }
+.field input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  display: none;
+}
+
+/* Edit icon */
+.field .edit-btn {
+  cursor: pointer;
+  color: #ffd700;
+  transition: 0.3s;
+}
+.field .edit-btn:hover { color: #00ffcc; transform: scale(1.1); }
+
+.hidden { display: none; }
+
+/* Save button */
+#saveBtn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+#saveBtn:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+}
+
+/* ================= Responsive ================= */
+
+/* For screens up to 1024px */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 12px 40px;
+    flex-wrap: wrap;
+  }
+
+  .navbar ul {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 100px 20px 50px 20px;
+  }
+
+  .header h1 {
+    font-size: 42px;
+  }
+
+  .profile-card {
+    max-width: 700px;
+    gap: 30px;
+    padding: 25px;
+  }
+
+  .profile-image img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .field label {
+    width: 110px;
+  }
+}
+
+/* For tablets and medium devices */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 30px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .header {
+    padding: 90px 20px 40px 20px;
+  }
+
+  .header h1 {
+    font-size: 36px;
+  }
+
+  .header p {
+    font-size: 18px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    max-width: 90%;
+    padding: 20px;
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  .profile-details {
+    width: 100%;
+  }
+
+  .field label {
+    width: 100px;
+  }
+}
+
+/* For mobile devices */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .navbar .logo {
+    font-size: 1.3rem;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .profile-card {
+    width: 100%;
+    padding: 15px;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  .profile-image img {
+    width: 110px;
+    height: 110px;
+  }
+
+  .field {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .field label {
+    width: auto;
+  }
+
+  #saveBtn {
+    width: 100%;
+  }
+}

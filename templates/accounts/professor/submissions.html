@@ -1,0 +1,145 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor | View Submissions</title>
+  <link rel="stylesheet" href="{% static 'Professor/submissions.css' %}">
+  <script>
+    // Logout confirmation
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+          window.location.href = logoutBtn.href;
+        }
+      });
+    }
+  </script>
+</head>
+<body>
+
+<!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+   <ul>
+      <li><a href="{% url 'accounts:professor_redirect' %}">Dashboard</a></li>
+
+      <!-- Notice Dropdown -->
+      <li>
+        <details>
+          <summary>Notice </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_view_announcements' %}">Authority Announcement</a></li>
+            <li><a href="{% url 'accounts:professor_make_announcements' %}">Make Announcement</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Course Dropdown -->
+      <li>
+        <details>
+          <summary>Course </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_materials' %}">Materials</a></li>
+            <li><a href="{% url 'accounts:professor_tasks' %}">Tasks</a></li>
+            <li><a href="{% url 'accounts:professor_submission' %}" class="active">Student Submissions</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Student Service Dropdown -->
+      <li>
+        <details>
+          <summary>Student Service </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_admission' %}">Admission</a></li>
+            {% comment %} <li><a href="{% url 'accounts:professor_concern' %}">Concern</a></li> {% endcomment %}
+          </ul>
+        </details>
+      </li>
+
+      <li><a href="{% url 'accounts:professor_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:professor_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+<header class="header">
+  <h1>Assignment Submissions</h1>
+  <p>Check which assignment was submitted on which day.</p>
+</header>
+
+<!-- Filter Section -->
+<section style="max-width:1200px;margin:20px auto;padding:0 20px;">
+  <form method="GET" style="background:white;padding:20px;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,0.1);display:flex;gap:15px;flex-wrap:wrap;align-items:end;">
+    <div style="flex:1;min-width:200px;">
+      <label style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#555;">Student Name</label>
+      <input type="text" name="student" value="{{ request.GET.student }}" placeholder="Search by student name" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+    </div>
+    <div style="flex:1;min-width:200px;">
+      <label style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#555;">Status</label>
+      <select name="status" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        <option value="">All Status</option>
+        <option value="pending" {% if request.GET.status == 'pending' %}selected{% endif %}>Pending</option>
+        <option value="submitted" {% if request.GET.status == 'submitted' %}selected{% endif %}>Submitted</option>
+        <option value="graded" {% if request.GET.status == 'graded' %}selected{% endif %}>Graded</option>
+      </select>
+    </div>
+    <div style="flex:1;min-width:200px;">
+      <label style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#555;">Sort By</label>
+      <select name="sort" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        <option value="date_desc" {% if request.GET.sort == 'date_desc' or not request.GET.sort %}selected{% endif %}>Submission Date (Newest)</option>
+        <option value="date_asc" {% if request.GET.sort == 'date_asc' %}selected{% endif %}>Submission Date (Oldest)</option>
+        <option value="student_asc" {% if request.GET.sort == 'student_asc' %}selected{% endif %}>Student Name (A-Z)</option>
+        <option value="student_desc" {% if request.GET.sort == 'student_desc' %}selected{% endif %}>Student Name (Z-A)</option>
+        <option value="task_asc" {% if request.GET.sort == 'task_asc' %}selected{% endif %}>Task Title (A-Z)</option>
+        <option value="task_desc" {% if request.GET.sort == 'task_desc' %}selected{% endif %}>Task Title (Z-A)</option>
+        <option value="status_asc" {% if request.GET.sort == 'status_asc' %}selected{% endif %}>Status (A-Z)</option>
+        <option value="marks_desc" {% if request.GET.sort == 'marks_desc' %}selected{% endif %}>Marks (High to Low)</option>
+        <option value="marks_asc" {% if request.GET.sort == 'marks_asc' %}selected{% endif %}>Marks (Low to High)</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" style="padding:10px 24px;background:#4CAF50;color:white;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;">Apply</button>
+      <a href="{% url 'accounts:professor_submission' %}" style="padding:10px 24px;background:#f5f5f5;color:#666;border:none;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;display:inline-block;">Reset</a>
+    </div>
+  </form>
+</section>
+
+<main class="content">
+  <section class="table-section">
+    <table id="submissionsTable">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Assignment</th>
+          <th>Submission Date</th>
+          <th>Status</th>
+          <th>Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sub in submissions %}
+          <tr>
+            <td>{{ sub.student.name }}</td>
+            <td>{{ sub.task_title }}</td>
+            <td>{{ sub.submitted_on|date:"M d, Y H:i" }}</td>
+            <td>{{ sub.status|title }}</td>
+            <td>{{ sub.marks|default:"Not graded" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" style="text-align:center;color:#777;">No submissions yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>EduPlatform &copy; 2025 | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a></p>
+</footer>
+
+</body>
+</html>

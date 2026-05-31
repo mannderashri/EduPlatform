@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Page</title>
+<link rel="stylesheet" href="{% static 'Professor/profile.css' %}">
+<script>
+const editBtns = document.querySelectorAll('.edit-btn');
+editBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    const target = this.dataset.target;
+    const display = document.getElementById(target + 'Display');
+    const input = document.getElementById(target + 'Input');
+    if (display.classList.contains('hidden')) {
+      display.classList.remove('hidden');
+      input.classList.add('hidden');
+    } else {
+      display.classList.add('hidden');
+      input.classList.remove('hidden');
+      input.focus();
+    }
+  });
+});
+
+const logoutBtn = document.getElementById('logoutBtn');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (confirm('Are you sure you want to logout?')) {
+      window.location.href = logoutBtn.href;
+    }
+  });
+}
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+ <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:professor_redirect' %}">Dashboard</a></li>
+
+      <!-- Notice Dropdown -->
+      <li>
+        <details>
+          <summary>Notice </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_view_announcements' %}">Authority Announcement</a></li>
+            <li><a href="{% url 'accounts:professor_make_announcements' %}">Make Announcement</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Course Dropdown -->
+      <li>
+        <details>
+          <summary>Course </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_materials' %}">Materials</a></li>
+            <li><a href="{% url 'accounts:professor_tasks' %}">Tasks</a></li>
+            <li><a href="{% url 'accounts:professor_submission' %}">Student Submissions</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Student Service Dropdown -->
+      <li>
+        <details>
+          <summary>Student Service </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_admission' %}">Admission</a></li>
+            {% comment %} <li><a href="{% url 'accounts:professor_concern' %}">Concern</a></li> {% endcomment %}
+          </ul>
+        </details>
+      </li>
+
+      <li><a href="{% url 'accounts:professor_profile' %}" class="active">Profile</a></li>
+      <li><a href="{% url 'accounts:professor_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+<section class="profile-section">
+  <div class="profile-card">
+    <h2 style="text-align:center;margin-bottom:30px;color:#333;">Professor Profile</h2>
+    
+    {% if messages %}
+      {% for message in messages %}
+        <div style="padding:12px;margin-bottom:15px;border-radius:6px;background:{% if message.tags == 'success' %}#d4edda{% else %}#f8d7da{% endif %};color:{% if message.tags == 'success' %}#155724{% else %}#721c24{% endif %};">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+    
+    <form method="POST" class="profile-details">
+      {% csrf_token %}
+
+      <div class="field">
+        <label>Name:</label>
+        <span id="nameDisplay">{{ profile.name }}</span>
+        <input type="text" name="name" id="nameInput" value="{{ profile.name }}" class="hidden">
+        <i class="fa-solid fa-pen edit-btn" data-target="name"></i>
+      </div>
+
+      <div class="field">
+        <label>Email:</label>
+        <span id="emailDisplay">{{ profile.email }}</span>
+        <input type="email" name="email" id="emailInput" value="{{ profile.email }}" class="hidden">
+        <i class="fa-solid fa-pen edit-btn" data-target="email"></i>
+      </div>
+
+      <div class="field">
+        <label>Subject:</label>
+        <span id="subjectDisplay">{{ profile.subject|default:"Not set" }}</span>
+        <input type="text" name="subject" id="subjectInput" value="{{ profile.subject }}" class="hidden">
+        <i class="fa-solid fa-pen edit-btn" data-target="subject"></i>
+      </div>
+
+      <div class="field">
+        <label>Department:</label>
+        <span>{{ profile.department.name|default:"Not assigned" }}</span>
+      </div>
+
+      <div class="field">
+        <label>Username:</label>
+        <span>{{ user.username }}</span>
+      </div>
+
+      <div class="field">
+        <label>Role:</label>
+        <span>Professor</span>
+      </div>
+
+      <button type="submit" id="saveBtn">Save Profile</button>
+
+    </form>
+  </div>
+</section>
+
+</body>
+</html>

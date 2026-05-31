@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professor | Tasks & Quizzes</title>
+  <link rel="stylesheet" href="{% static 'Professor/navbar.css' %}" />
+  <link rel="stylesheet" href="{% static 'Professor/tasks.css' %}" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:professor_redirect' %}">Dashboard</a></li>
+
+      <!-- Notice Dropdown -->
+      <li>
+        <details>
+          <summary>Notice </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_view_announcements' %}">Authority Announcement</a></li>
+            <li><a href="{% url 'accounts:professor_make_announcements' %}">Make Announcement</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Course Dropdown -->
+      <li>
+        <details>
+          <summary>Course </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_materials' %}">Materials</a></li>
+            <li><a href="{% url 'accounts:professor_tasks' %}" class="active">Tasks</a></li>
+            <li><a href="{% url 'accounts:professor_submission' %}">Student Submissions</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Student Service Dropdown -->
+      <li>
+        <details>
+          <summary>Student Service </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_admission' %}">Admission</a></li>
+            {% comment %} <li><a href="{% url 'accounts:professor_concern' %}">Concern</a></li> {% endcomment %}
+          </ul>
+        </details>
+      </li>
+
+      <li><a href="{% url 'accounts:professor_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:professor_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Tasks</h1>
+    <p>Assign tasks or quizzes to students by department.</p>
+  </header>
+
+  <!-- Task & Quiz Assignment Form -->
+  {% comment %} <section class="assignment-section">
+    <form class="form-container" id="assignmentForm">
+      <label for="type">Type</label>
+      <select id="type" required>
+        <option value="Task">Task</option>
+        <option value="Quiz">Quiz</option>
+      </select>
+
+      <label for="title">Title</label>
+      <input type="text" id="title" required placeholder="Title" />
+
+      <label for="desc">Description</label>
+      <textarea id="desc" required placeholder="Enter description"></textarea>
+
+      <label for="deadline">Deadline</label>
+      <input type="date" id="deadline" required />
+
+      <button type="submit" id="assignBtn">Assign</button>
+    </form>
+  </section> {% endcomment %}
+
+  <!-- Assigned Tasks & Quizzes List -->
+  <section class="assignment-list-section">
+    <ul id="assignmentList">
+      {% for task in tasks %}
+        <li class="assignment-item" style="border:1px solid #ddd;padding:15px;margin:10px 0;border-radius:5px;">
+          <span class="title" style="font-weight:bold;display:block;margin-bottom:5px;">{{ task.title }}</span>
+          <span class="type" style="display:inline-block;background:#4CAF50;color:white;padding:3px 10px;border-radius:3px;font-size:12px;margin-right:10px;">{{ task.task_type }}</span>
+          <span class="dept" style="display:inline-block;background:#2196F3;color:white;padding:3px 10px;border-radius:3px;font-size:12px;">{{ task.department.name|default:"All" }}</span>
+          <span class="desc" style="display:block;margin:10px 0;color:#666;">{{ task.description }}</span>
+          <span class="deadline" style="display:block;color:#999;font-size:14px;">Deadline: {{ task.deadline|date:"M d, Y" }}</span>
+        </li>
+      {% empty %}
+        <p style="text-align:center;color:#777;">No assignments added yet.</p>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+  <script src="{% static 'Professor/tasks.js' %}"></script>
+</body>
+</html>

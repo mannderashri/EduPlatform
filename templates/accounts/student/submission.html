@@ -1,0 +1,205 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects Dashboard</title>
+  <link rel="stylesheet" href="{% static 'Student/projects.css' %}">
+</head>
+<body>
+   <!-- Navbar -->
+   <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul class="navbar-links">
+      <li><a href="{% url 'accounts:student_redirect' %}">Dashboard</a></li>
+      <li><a href="{% url 'accounts:student_announcements' %}">Announcements</a></li>
+      <li><a href="{% url 'accounts:student_materials' %}">Materials</a></li>
+      <li><a href="{% url 'accounts:student_tasks' %}">Tasks</a></li>
+      <li><a href="{% url 'accounts:student_submissions' %}" class="active">Submit Projects</a></li>
+      <li><a href="{% url 'accounts:student_profile' %}" >Profile</a></li>
+      <li><a href="{% url 'accounts:student_logout' %}" id="logoutBtn">Logout</a></li>    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Projects Dashboard</h1>
+    <p>View existing projects and submit new ones.</p>
+  </header>
+
+  <!-- Submit New Project Form -->
+  <section style="max-width:800px;margin:30px auto;padding:0 20px;">
+    <div style="background:#f5f5f5;padding:30px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+      <h2 style="margin-bottom:20px;color:#333;">Submit New Project</h2>
+      {% if messages %}
+        {% for message in messages %}
+          <div style="padding:12px;margin-bottom:15px;border-radius:6px;background:{% if message.tags == 'success' %}#d4edda{% elif message.tags == 'error' %}#f8d7da{% else %}#d1ecf1{% endif %};color:{% if message.tags == 'success' %}#155724{% elif message.tags == 'error' %}#721c24{% else %}#0c5460{% endif %};border:1px solid {% if message.tags == 'success' %}#c3e6cb{% elif message.tags == 'error' %}#f5c6cb{% else %}#bee5eb{% endif %};">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+      <form method="POST" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:20px;">
+        {% csrf_token %}
+        <div>
+          <label style="display:block;margin-bottom:8px;font-weight:500;color:#555;">Select Task/Assignment</label>
+          <select name="task_id" id="taskSelect" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+            <option value="">-- Choose a task --</option>
+            {% for task in tasks %}
+              <option value="{{ task.id }}">{{ task.title }} (Due: {{ task.deadline|date:"M d, Y" }})</option>
+            {% endfor %}
+            <option value="custom">Custom Submission</option>
+          </select>
+        </div>
+        <div id="customFields" style="display:none;">
+          <div style="margin-bottom:15px;">
+            <label style="display:block;margin-bottom:8px;font-weight:500;color:#555;">Task Title</label>
+            <input type="text" name="custom_title" id="customTitle" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+          </div>
+          <div style="margin-bottom:15px;">
+            <label style="display:block;margin-bottom:8px;font-weight:500;color:#555;">Description</label>
+            <textarea name="custom_description" id="customDescription" rows="3" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;"></textarea>
+          </div>
+          <div>
+            <label style="display:block;margin-bottom:8px;font-weight:500;color:#555;">Due Date</label>
+            <input type="datetime-local" name="custom_due_date" id="customDueDate" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+          </div>
+        </div>
+        <div>
+          <label style="display:block;margin-bottom:8px;font-weight:500;color:#555;">Upload File</label>
+          <input type="file" name="file" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        </div>
+        <button type="submit" style="padding:12px 24px;background:#4CAF50;color:white;border:none;border-radius:6px;font-size:16px;font-weight:500;cursor:pointer;align-self:flex-start;">Submit Project</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Existing Projects -->
+  <section class="projects-section" style="margin-top:40px;max-width:1200px;margin-left:auto;margin-right:auto;padding:0 20px;">
+    <h2 style="color:#333;margin-bottom:25px;font-size:28px;">My Submissions</h2>
+    <div class="projects-list" id="projectsSection" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:20px;">
+      {% for sub in submissions %}
+        <div class="project-card" style="border:1px solid #e0e0e0;padding:25px;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,0.08);transition:transform 0.3s,box-shadow 0.3s;position:relative;">
+          <div style="border-left:4px solid {% if sub.status == 'graded' %}#4CAF50{% elif sub.status == 'submitted' %}#2196F3{% else %}#FF9800{% endif %};padding-left:15px;margin-bottom:20px;">
+            <h3 style="color:#333;margin:0 0 10px 0;font-size:20px;">{{ sub.task_title }}</h3>
+            <span style="display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:{% if sub.status == 'graded' %}#e8f5e9{% elif sub.status == 'submitted' %}#e3f2fd{% else %}#fff3e0{% endif %};color:{% if sub.status == 'graded' %}#2e7d32{% elif sub.status == 'submitted' %}#1565c0{% else %}#e65100{% endif %};">{{ sub.status|title }}</span>
+          </div>
+          
+          <div style="margin-bottom:15px;">
+            <p style="color:#666;margin:8px 0;font-size:14px;line-height:1.6;"><strong style="color:#333;">Description:</strong> {{ sub.description|default:"No description"|truncatewords:15 }}</p>
+            <p style="color:#666;margin:8px 0;font-size:14px;"><strong style="color:#333;">Due Date:</strong> {{ sub.due_date|date:"M d, Y" }}</p>
+            <p style="color:#666;margin:8px 0;font-size:14px;"><strong style="color:#333;">Submitted:</strong> {{ sub.submitted_on|date:"M d, Y H:i" }}</p>
+            <p style="color:#666;margin:8px 0;font-size:14px;"><strong style="color:#333;">Marks:</strong> 
+              {% if sub.marks %}
+                <span style="color:#4CAF50;font-weight:600;">{{ sub.marks }}</span>
+              {% else %}
+                <span style="color:#999;font-style:italic;">Not graded yet</span>
+              {% endif %}
+            </p>
+          </div>
+          
+          <div style="display:flex;gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid #f0f0f0;">
+            {% if sub.file %}
+              <a href="{{ sub.file.url }}" target="_blank" style="flex:1;padding:10px 16px;background:#2196F3;color:white;text-decoration:none;border-radius:6px;text-align:center;font-size:14px;font-weight:500;transition:background 0.3s;">📥 Download</a>
+            {% endif %}
+            <button onclick="editSubmission({{ sub.id }}, '{{ sub.task_title|escapejs }}', '{{ sub.description|escapejs }}')" style="flex:1;padding:10px 16px;background:#FF9800;color:white;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;transition:background 0.3s;">✏️ Edit</button>
+          </div>
+        </div>
+      {% empty %}
+        <p style="text-align:center;color:#999;grid-column:1/-1;padding:40px;font-size:16px;">No submissions yet. Start by submitting your first project above!</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Edit Modal -->
+  <div id="editModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:#fff;padding:40px;max-width:600px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.3);">
+      <h3 style="color:#333;margin-bottom:25px;font-size:24px;">Edit Submission</h3>
+      <form id="editForm" method="POST" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:20px;">
+        {% csrf_token %}
+        <input type="hidden" name="submission_id" id="editSubmissionId">
+        <input type="hidden" name="action" value="edit">
+        
+        <div>
+          <label style="display:block;color:#333;margin-bottom:8px;font-weight:500;">Task Title</label>
+          <input type="text" name="edit_title" id="editTitle" readonly style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;background:#f5f5f5;color:#666;">
+        </div>
+        
+        <div>
+          <label style="display:block;color:#333;margin-bottom:8px;font-weight:500;">Description</label>
+          <textarea name="edit_description" id="editDescription" rows="4" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;color:#333;"></textarea>
+        </div>
+        
+        <div>
+          <label style="display:block;color:#333;margin-bottom:8px;font-weight:500;">Replace File (Optional)</label>
+          <input type="file" name="edit_file" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+        </div>
+
+        <div style="display:flex;gap:15px;margin-top:10px;">
+          <button type="submit" style="flex:1;padding:12px;background:#4CAF50;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:600;">Save Changes</button>
+          <button type="button" onclick="closeEditModal()" style="flex:1;padding:12px;background:#f44336;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:600;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+  <script>
+    // Logout confirmation
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+          window.location.href = logoutBtn.href;
+        }
+      });
+    }
+
+    // Toggle custom fields
+    const taskSelect = document.getElementById('taskSelect');
+    const customFields = document.getElementById('customFields');
+    const customTitle = document.getElementById('customTitle');
+    const customDescription = document.getElementById('customDescription');
+    const customDueDate = document.getElementById('customDueDate');
+
+    taskSelect.addEventListener('change', function() {
+      if (this.value === 'custom') {
+        customFields.style.display = 'block';
+        customTitle.required = true;
+        customDueDate.required = true;
+      } else {
+        customFields.style.display = 'none';
+        customTitle.required = false;
+        customDueDate.required = false;
+      }
+    });
+
+    // Edit submission functions
+    function editSubmission(id, title, description) {
+      document.getElementById('editSubmissionId').value = id;
+      document.getElementById('editTitle').value = title;
+      document.getElementById('editDescription').value = description;
+      document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+
+    // Hover effects for cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+        this.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+      });
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)';
+      });
+    });
+  </script>
+</body>
+</html>

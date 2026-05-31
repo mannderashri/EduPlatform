@@ -1,0 +1,451 @@
+/* ================= Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+a {
+  text-decoration: none !important; /* REMOVE ALL UNDERLINES */
+}
+
+body {
+  scroll-behavior: smooth;
+  background: #f4f4f4;
+}
+
+/* ================= Scroll padding for fixed navbar ================= */
+html {
+  scroll-padding-top: 80px;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  height: 70px;
+  background: rgba(13, 27, 42, 0.55);   /* Transparent dark */
+  backdrop-filter: blur(10px);           /* Glass effect */
+  -webkit-backdrop-filter: blur(10px);
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+/* NAVBAR SCROLL EFFECT (turn darker when scrolling) */
+.navbar.scrolled {
+  background: rgba(13, 27, 42, 0.9);
+}
+
+/* NAV LINKS */
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  color: #ffffff;
+  font-weight: 600;
+  padding: 10px;
+  transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.nav-links a:hover {
+  color: #4aa8ff;
+  text-shadow: 0px 0px 5px rgba(74, 168, 255, 0.5);
+}
+
+/* LOGIN BUTTON */
+.btn-nav {
+  background: #1d72f3;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: white !important;
+  transition: 0.3s ease;
+}
+
+.btn-nav:hover {
+  background: #4a9bff;
+  box-shadow: 0 0 12px rgba(74, 168, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+
+/* DROPDOWN */
+.dropdown-menu {
+  position: absolute;
+  top: 50px;      /* EXACTLY under About */
+  left: 0;        /* FIXED → No more right-side dropdown */
+  background: white;
+  padding: 10px 0;
+  min-width: 170px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: none;  /* hide */
+}
+
+.dropdown-menu li a {
+  color: #0d1b2a;
+  padding: 10px 15px;
+  display: block;
+  font-weight: 500;
+}
+
+/* Hover Effect */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li a:hover {
+  background: #f1f4f9;
+}
+
+/* Login Button */
+.btn-nav {
+  background: #1d72f3;
+  padding: 8px 16px;
+  border-radius: 6px;
+  color: white !important;
+}
+
+
+/* ================= Dropdown menu ================= */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.8);
+  list-style: none;
+  padding: 10px 0;
+  min-width: 150px;
+  border-radius: 8px;
+  z-index: 999;
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 15px;
+  color: #fff;
+  transition: 0.2s;
+}
+
+.dropdown-menu li a:hover {
+  background: #ff6b6b;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* ================= Hero Section ================= */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('bg.png') center/cover no-repeat;
+  color: #fff;
+  padding-top: 80px;
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 40px;
+}
+.logo{
+  color: #f1f4f9;
+}
+
+/* ================= Role Cards ================= */
+.role-options {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.role-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 25px;
+  width: 220px;
+  border-radius: 12px;
+  text-align: center;
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.role-card span {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.role-card p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* ================= Roles Info Sections ================= */
+.roles-info-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.role-info-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.7s ease;
+}
+
+.role-info-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.role-info-card .role-img img {
+  width: 200px;
+  border-radius: 10px;
+}
+
+.role-info-card .role-text h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.role-info-card .role-text p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* ================= Contact Section ================= */
+.contact {
+  max-width: 900px;
+  margin: 80px auto 50px auto;
+  padding: 50px 30px;
+  background: linear-gradient(145deg, #ffffff, #f7f7f7);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.contact:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.contact h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #ff4d4d;
+  font-weight: 700;
+}
+
+.contact p {
+  font-size: 18px;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.contact ul {
+  list-style: none;
+  padding: 0;
+}
+
+.contact ul li {
+  font-size: 18px;
+  margin: 15px 0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact ul li i {
+  color: #ff4d4d;
+  font-size: 22px;
+}
+
+.contact ul li a {
+  color: #222;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.contact ul li a:hover {
+  color: #ff1a1a;
+}
+
+/* Contact Form */
+.contact form {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact form input,
+.contact form textarea {
+  padding: 15px 20px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact form input:focus,
+.contact form textarea:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.3);
+}
+
+.contact form textarea {
+  resize: none;
+  min-height: 120px;
+}
+
+.contact form button {
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  background: #ff4d4d;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact form button:hover {
+  background: #ff1a1a;
+  transform: translateY(-3px);
+}
+
+/* ================= Footer ================= */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #fff;
+  margin-top: 50px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= MOBILE MENU ================= */
+
+.menu-toggle {
+  display: none;
+  font-size: 30px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Hide menu initially */
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+/* For mobile */
+@media (max-width: 768px) {
+
+  /* Show MENU button */
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Turn navbar vertical */
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    gap: 15px;
+    display: none;
+  }
+
+  /* When opened */
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Dropdown items inside mobile menu */
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    background: rgba(255,255,255,0.1);
+    display: none;
+    text-align: center;
+    margin-top: 5px;
+    border-radius: 6px;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+
+  .dropdown-menu li a {
+    padding: 12px;
+    width: 100%;
+    display: block;
+    color: #fff;
+  }
+
+  .dropdown-menu li a:hover {
+    background: rgba(255,255,255,0.25);
+  }
+}

@@ -1,0 +1,340 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body and Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('material.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+  padding-top: 80px; /* space for fixed navbar */
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.navbar-links li a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar-links li a:hover,
+.navbar-links li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  padding: 30px 20px;
+  z-index: 2;
+  position: relative;
+}
+
+.header h1 {
+  font-size: 36px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* Full-screen Centered Messages */
+.study-materials-center {
+  position: fixed; /* fixed to viewport */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.study-materials-center .error-msg,
+.study-materials-center .info-msg,
+.study-materials-center .loading-msg {
+  color: #ff6b6b; /* error color */
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Announcements / Materials Section */
+.announcements-section,
+.materials-section {
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.announcements-section h2,
+.materials-section h2 {
+  font-size: 28px;
+  color: #80fafa;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.announcement-list,
+.materials-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* Card Styling */
+.announcement-card,
+.material-card {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 20px 25px;
+  width: 320px;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.announcement-card:hover,
+.material-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.announcement-card h3,
+.material-card h3 {
+  font-size: 20px;
+  color: #ffeb3b;
+  margin-bottom: 10px;
+}
+
+.announcement-card p,
+.material-card p {
+  font-size: 14px;
+  color: #ddd;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.announcement-card .timestamp,
+.material-card .date {
+  font-size: 12px;
+  color: #aaa;
+  text-align: right;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ================= Responsive Design ================= */
+
+/* 🌐 Large screens & small laptops (≤1068px) */
+@media (max-width: 1068px) {
+  .navbar {
+    padding: 15px 35px;
+  }
+
+  .navbar .logo {
+    font-size: 1.4rem;
+  }
+
+  .navbar-links {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 25px 15px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .announcement-card,
+  .material-card {
+    width: 300px;
+    padding: 18px;
+  }
+
+  .announcement-card h3,
+  .material-card h3 {
+    font-size: 18px;
+  }
+
+  .announcement-card p,
+  .material-card p {
+    font-size: 13px;
+  }
+}
+
+/* 📱 Tablets & medium devices (≤768px) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 25px;
+    gap: 10px;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .navbar .logo {
+    font-size: 1.3rem;
+  }
+
+  .header {
+    padding: 30px 15px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  .announcement-list,
+  .materials-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .announcement-card,
+  .material-card {
+    width: 90%;
+    padding: 16px;
+  }
+
+  .announcement-card h3,
+  .material-card h3 {
+    font-size: 17px;
+  }
+
+  .announcement-card p,
+  .material-card p {
+    font-size: 13px;
+  }
+
+  .study-materials-center {
+    padding: 0 15px;
+  }
+}
+
+/* 📲 Mobile phones (≤480px) */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 20px;
+    align-items: center;
+  }
+
+  .navbar .logo {
+    font-size: 1.2rem;
+  }
+
+  .navbar-links {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .navbar-links li a {
+    font-size: 13px;
+  }
+
+  .header {
+    padding: 25px 10px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .announcement-card,
+  .material-card {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .announcement-card h3,
+  .material-card h3 {
+    font-size: 16px;
+  }
+
+  .announcement-card p,
+  .material-card p {
+    font-size: 12px;
+  }
+
+  footer {
+    font-size: 13px;
+    padding: 15px;
+  }
+}

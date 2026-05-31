@@ -1,0 +1,337 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body Background */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('task.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed; top: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+.navbar .logo { font-size: 1.5rem; font-weight: 700; }
+.navbar ul { display: flex; gap: 25px; list-style: none; }
+.navbar ul li a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar ul li a:hover {
+  color: #ffeb3b;
+}
+
+/* Active Navbar Link (no underline) */
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* Header */
+.header { text-align: center; padding: 120px 20px 40px 20px; }
+.header h1 { font-size: 48px; margin-bottom: 10px; }
+.header p { font-size: 18px; opacity: 0.9; }
+/* Section Boxes */
+.projects-section,
+.assignment-section {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  margin: 25px auto;
+  padding: 25px;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.projects-section h2,
+.assignment-section h2 {
+  color: #ffeb3b;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* Project Cards */
+.project-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.project-card h3 {
+  color: #ffeb3b;
+  margin-bottom: 5px;
+}
+
+.project-card p {
+  color: #fff;
+  margin: 3px 0;
+  font-size: 0.95rem;
+}
+
+/* Form Styles */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-container label {
+  font-weight: 500;
+  color: #fff;
+}
+
+.form-container input[type="text"],
+.form-container textarea,
+.form-container input[type="file"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.form-container input::placeholder,
+textarea::placeholder {
+  color: #eee;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-container input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ffeb3b;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Submit Button */
+.submit-btn {
+  background: linear-gradient(135deg, #ffeb3b, #ffc107);
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  background: #ffe733;
+}
+
+/* Message Text */
+#msg {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  color: #ccc;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+/* =================== Responsive Design =================== */
+
+/* For screens ≤ 1068px (Laptops & Tablets Landscape) */
+@media (max-width: 1068px) {
+  .navbar {
+    padding: 12px 35px;
+  }
+
+  .navbar ul {
+    gap: 18px;
+  }
+
+  .header {
+    padding: 100px 15px 40px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .projects-section,
+  .assignment-section {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .project-card {
+    padding: 12px 15px;
+  }
+
+  .project-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .form-container input[type="text"],
+  .form-container textarea {
+    font-size: 15px;
+  }
+
+  .submit-btn {
+    font-size: 15px;
+    padding: 10px 14px;
+  }
+}
+
+/* For screens ≤ 768px (Tablets Portrait & Small Laptops) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 20px;
+    text-align: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header {
+    padding: 90px 20px 30px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .projects-section,
+  .assignment-section {
+    padding: 20px;
+    width: 90%;
+  }
+
+  .project-card {
+    font-size: 14px;
+  }
+
+  .form-container input,
+  .form-container textarea {
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}
+
+/* For screens ≤ 480px (Mobile Devices) */
+@media (max-width: 480px) {
+  .navbar ul {
+    gap: 8px;
+  }
+
+  .navbar ul li a {
+    font-size: 14px;
+  }
+
+  .header {
+    padding: 80px 15px 25px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header p {
+    font-size: 13px;
+  }
+
+  .projects-section,
+  .assignment-section {
+    padding: 15px;
+    width: 95%;
+  }
+
+  .project-card {
+    padding: 10px;
+  }
+
+  .project-card h3 {
+    font-size: 1rem;
+  }
+
+  .project-card p {
+    font-size: 13px;
+  }
+
+  .form-container input,
+  .form-container textarea {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .submit-btn {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}

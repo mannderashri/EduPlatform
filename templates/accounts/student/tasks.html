@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Tasks</title>
+  <link rel="stylesheet" href="{% static 'Student/navbar.css' %}">
+  <link rel="stylesheet" href="{% static 'Student/tasks.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+   <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul class="navbar-links">
+      <li><a href="{% url 'accounts:student_redirect' %}">Dashboard</a></li>
+      <li><a href="{% url 'accounts:student_announcements' %}">Announcements</a></li>
+      <li><a href="{% url 'accounts:student_materials' %}">Materials</a></li>
+      <li><a href="{% url 'accounts:student_tasks' %}" class="active">Tasks</a></li>
+      <li><a href="{% url 'accounts:student_submissions' %}">Submit Projects</a></li>
+      <li><a href="{% url 'accounts:student_profile' %}" >Profile</a></li>
+      <li><a href="{% url 'accounts:student_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>Pending Tasks</h1>
+    <p>Check and submit your tasks assigned by professors.</p>
+  </header>
+
+  <!-- Tasks Section -->
+  <section class="tasks-section">
+    <h2>Your Tasks</h2>
+    <div class="tasks-list" id="tasksSection">
+      {% for task in tasks %}
+        <div class="task-card" style="border:1px solid #ddd;padding:20px;margin:15px 0;border-radius:8px;background:white;">
+          <h3 style="margin:0 0 10px 0;color:#333;">{{ task.title }}</h3>
+          <p style="margin:10px 0;color:#666;">{{ task.description }}</p>
+          <span class="deadline" style="display:block;color:#999;font-size:14px;margin-top:10px;">Deadline: {{ task.deadline|date:"M d, Y" }}</span>
+        </div>
+      {% empty %}
+        <p style="text-align:center;color:#777;">No tasks assigned yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+  <script src="{% static 'Student/tasks.js' %}"></script>
+</body>
+</html>

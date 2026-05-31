@@ -1,0 +1,340 @@
+/* Reset */
+* {
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('view-submission.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li a,
+.navbar ul li summary {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar ul li a:hover,
+.navbar ul li summary:hover {
+  color: #ffeb3b;
+}
+
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* ================= Dropdown (Smooth Linear Animation) ================= */
+.navbar ul li details {
+  position: relative;
+}
+
+.navbar ul li details summary {
+  list-style: none;
+}
+
+.navbar ul li details summary::after {
+  content: " ▾";
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.navbar ul li details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown container */
+.navbar ul li details ul {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  min-width: 180px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Show dropdown when open */
+.navbar ul li details[open] ul {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.navbar ul li details ul li a {
+  padding: 8px 16px;
+  display: block;
+  font-weight: 500;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.navbar ul li details ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #ffeb3b;
+  border-radius: 6px;
+}
+
+/* Hero Section */
+.header {
+  text-align: center;
+  padding: 120px 20px 60px 20px; /* top padding for navbar */
+  color: #fff;
+}
+.header h1 { font-size: 48px; margin-bottom: 15px; }
+.header p { font-size: 20px; }
+
+/* Table Section with blur */
+.table-section {
+  padding: 0 20px 50px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+}
+
+.table-wrapper {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 15px;
+  overflow: hidden;
+  backdrop-filter: blur(12px); /* Frosted glass blur */
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead { 
+  background: rgba(47, 54, 64, 0.8);
+  color: #fff;
+}
+
+thead th { 
+  padding: 15px;
+  text-align: left;
+}
+
+tbody td { 
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+tbody tr:hover { 
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+}
+
+/* ================= Responsive ================= */
+
+/* For screens up to 1024px (large tablets / small laptops) */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 15px 40px;
+    flex-wrap: wrap;
+  }
+
+  .navbar ul {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 100px 20px 50px 20px;
+  }
+
+  .header h1 {
+    font-size: 42px;
+  }
+
+  .table-wrapper {
+    max-width: 90%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  thead th {
+    padding: 12px;
+  }
+
+  tbody td {
+    padding: 10px;
+  }
+}
+
+/* For tablets and medium devices */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 30px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .header {
+    padding: 90px 20px 40px 20px;
+  }
+
+  .header h1 {
+    font-size: 36px;
+  }
+
+  .header p {
+    font-size: 18px;
+  }
+
+  .table-wrapper {
+    width: 90%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+  }
+
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+
+  thead tr {
+    display: none;
+  }
+
+  tbody tr {
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    flex: 1;
+  }
+}
+
+/* For mobile devices */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 10px 20px;
+  }
+
+  .navbar .logo {
+    font-size: 1.3rem;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .table-wrapper {
+    width: 100%;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  tbody tr {
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  tbody td {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  tbody td::before {
+    font-size: 13px;
+    color: #ffeb3b;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}

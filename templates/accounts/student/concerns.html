@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student | Concerns</title>
+  <link rel="stylesheet" href="{% static 'Student/announcements.css' %}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:student_redirect' %}">Dashboard</a></li>
+      <li><a href="{% url 'accounts:student_announcements' %}">Announcements</a></li>
+      <li><a href="{% url 'accounts:student_materials' %}">Materials</a></li>
+      <li><a href="{% url 'accounts:student_tasks' %}">Tasks</a></li>
+      <li><a href="{% url 'accounts:student_submissions' %}">Submit Projects</a></li>
+      <li><a href="{% url 'accounts:student_concerns' %}" class="active">Concerns</a></li>
+      <li><a href="{% url 'accounts:student_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:student_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <header class="header">
+    <h1>Raise Concerns</h1>
+    <p>Send your concerns or complaints to professors or authorities.</p>
+  </header>
+
+  <section class="announcement-section">
+    {% if messages %}
+      {% for message in messages %}
+        <div style="padding:10px;margin:10px;background:{% if message.tags == 'success' %}#4CAF50{% else %}#f44336{% endif %};color:white;border-radius:5px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+    
+    <div class="card">
+      <h2>Submit New Concern</h2>
+      <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Concern Title" required style="width:100%;padding:10px;margin:10px 0;">
+        <textarea name="message" placeholder="Describe your concern..." rows="5" required style="width:100%;padding:10px;margin:10px 0;"></textarea>
+        <select name="recipient_type" required style="width:100%;padding:10px;margin:10px 0;">
+          <option value="">Select Recipient</option>
+          <option value="professor">Professor</option>
+          <option value="authority">Authority</option>
+          <option value="both">Both</option>
+        </select>
+        <button type="submit" style="padding:10px 20px;background:#4CAF50;color:white;border:none;cursor:pointer;">Submit Concern</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+
+</body>
+</html>

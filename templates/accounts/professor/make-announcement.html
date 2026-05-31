@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Announcements</title>
+  <link rel="stylesheet" href="{% static 'Professor/make-announcement.css' %}">
+  <link rel="stylesheet" href="{% static 'glass-effect.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:professor_redirect' %}">Dashboard</a></li>
+      <li>
+        <details>
+          <summary>Notice </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_view_announcements' %}">Authority Announcement</a></li>
+            <li><a href="{% url 'accounts:professor_make_announcements' %}" class="active">Make Announcement</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>Course </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_materials' %}">Materials</a></li>
+            <li><a href="{% url 'accounts:professor_tasks' %}">Tasks</a></li>
+            <li><a href="{% url 'accounts:professor_submission' %}">Student Submissions</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>Student Service </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_admission' %}">Admission</a></li>
+            {% comment %} <li><a href="{% url 'accounts:professor_concern' %}">Concern</a></li> {% endcomment %}
+          </ul>
+        </details>
+      </li>
+      <li><a href="{% url 'accounts:professor_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:professor_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <section class="form-container">
+    {% if messages %}
+      {% for message in messages %}
+        <div style="padding:10px;margin:10px;background:{% if message.tags == 'success' %}#4CAF50{% else %}#f44336{% endif %};color:white;border-radius:5px;">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <h2>Make an Announcement</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <label for="title">Title</label>
+      <input type="text" name="title" placeholder="Enter title" required>
+
+      <label for="message">Message</label>
+      <textarea name="message" placeholder="Write your announcement..." required></textarea>
+
+      <label for="department">Target Department (Optional):</label>
+      <select name="department">
+        <option value="">All Departments</option>
+        {% for dept in departments %}
+          <option value="{{ dept.id }}">{{ dept.name }}</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Publish</button>
+    </form>
+  </section>
+
+  <!-- Filter Section -->
+  <section style="max-width:1200px;margin:20px auto;padding:0 20px;">
+    <form method="GET" class="glass-form" style="padding:20px;border-radius:12px;display:flex;gap:15px;flex-wrap:wrap;align-items:end;">
+      <div style="flex:1;min-width:200px;">
+        <label style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#555;">Department</label>
+        <select name="department" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept.id }}" {% if request.GET.department == dept.id|stringformat:"s" %}selected{% endif %}>{{ dept.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <label style="display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:#555;">Sort By</label>
+        <select name="order" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;">
+          <option value="latest" {% if request.GET.order == 'latest' or not request.GET.order %}selected{% endif %}>Latest First</option>
+          <option value="oldest" {% if request.GET.order == 'oldest' %}selected{% endif %}>Oldest First</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button type="submit" style="padding:10px 24px;background:#4CAF50;color:white;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer;">Apply</button>
+        <a href="{% url 'accounts:professor_make_announcements' %}" style="padding:10px 24px;background:#f5f5f5;color:#666;border:none;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;display:inline-block;">Reset</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="announcement-list" style="max-width:1200px;margin:0 auto;padding:0 20px;">
+    <h2>My Announcements</h2>
+    <div>
+      {% for ann in announcements %}
+        <div style="background:white;border:1px solid #e0e0e0;border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+          <div style="border-left:4px solid #2196F3;padding-left:16px;margin-bottom:16px;">
+            <h3 style="margin:0 0 8px 0;color:#1a1a1a;font-size:20px;font-weight:600;">{{ ann.title }}</h3>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="display:inline-flex;align-items:center;background:#fff3e0;padding:4px 12px;border-radius:16px;font-size:13px;color:#f57c00;">
+                <svg width="14" height="14" style="margin-right:4px;" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+                {{ ann.department.name|default:"All Departments" }}
+              </span>
+              <span style="display:inline-flex;align-items:center;color:#9e9e9e;font-size:13px;">
+                <svg width="14" height="14" style="margin-right:6px;" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+                {{ ann.date_posted|date:"F d, Y \a\t h:i A" }}
+              </span>
+            </div>
+          </div>
+          <p style="margin:0 0 16px 0;color:#424242;line-height:1.6;font-size:15px;">{{ ann.description }}</p>
+          <div style="display:flex;gap:10px;">
+            <button onclick="editAnnouncement({{ ann.id }}, '{{ ann.title|escapejs }}', '{{ ann.description|escapejs }}', {{ ann.department.id|default:'null' }})" style="background:#4CAF50;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;">Edit</button>
+            <button onclick="deleteAnnouncement({{ ann.id }})" style="background:#f44336;color:white;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px;font-weight:500;">Delete</button>
+          </div>
+        </div>
+      {% empty %}
+        <div style="text-align:center;padding:60px 20px;color:#999;">
+          <svg width="64" height="64" style="margin-bottom:16px;opacity:0.3;" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+          <p style="font-size:16px;margin:0;">No announcements yet</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <div id="editModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;">
+    <div style="background:white;margin:50px auto;padding:20px;width:90%;max-width:600px;border-radius:10px;">
+      <h2>Edit Announcement</h2>
+      <form method="POST" action="{% url 'announcements:edit_announcement' %}">
+        {% csrf_token %}
+        <input type="hidden" name="announcement_id" id="editId">
+        <label>Title</label>
+        <input type="text" name="title" id="editTitle" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;">
+        <label>Message</label>
+        <textarea name="message" id="editMessage" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;min-height:100px;"></textarea>
+        <label>Department</label>
+        <select name="department" id="editDept" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:5px;">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept.id }}">{{ dept.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" style="background:#4CAF50;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;margin-right:10px;">Update</button>
+        <button type="button" onclick="closeEditModal()" style="background:#999;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function editAnnouncement(id, title, message, deptId) {
+      document.getElementById('editId').value = id;
+      document.getElementById('editTitle').value = title;
+      document.getElementById('editMessage').value = message;
+      document.getElementById('editDept').value = deptId || '';
+      document.getElementById('editModal').style.display = 'block';
+    }
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+    function deleteAnnouncement(id) {
+      if (confirm('Are you sure you want to delete this announcement?')) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '{% url "announcements:delete_announcement" %}';
+        const csrf = document.createElement('input');
+        csrf.type = 'hidden';
+        csrf.name = 'csrfmiddlewaretoken';
+        csrf.value = '{{ csrf_token }}';
+        const idInput = document.createElement('input');
+        idInput.type = 'hidden';
+        idInput.name = 'announcement_id';
+        idInput.value = id;
+        form.appendChild(csrf);
+        form.appendChild(idInput);
+        document.body.appendChild(form);
+        form.submit();
+      }
+    }
+  </script>
+
+  <footer>
+    &copy; 2025 EduPlatform. | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a>
+  </footer>
+
+  <script src="{% static 'Professor/make-announcement.js' %}"></script>
+</body>
+</html>

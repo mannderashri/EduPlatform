@@ -1,0 +1,248 @@
+/* Reset */
+* {
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('student.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: -1;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed; top: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+.navbar .logo { font-size: 1.5rem; font-weight: 700; }
+.navbar ul { display: flex; gap: 25px; list-style: none; }
+.navbar ul li a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.navbar ul li a:hover {
+  color: #ffeb3b;
+}
+
+/* Active Navbar Link (no underline) */
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* Hero Section */
+.header {
+  text-align: center;
+  padding: 120px 20px 60px 20px; /* top padding accounts for navbar */
+  color: #fff;
+}
+.header h1 { font-size: 48px; margin-bottom: 15px; }
+.header p { font-size: 20px; }
+
+/* Cards Container */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 20px 60px 20px;
+}
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  width: 220px;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.25);
+}
+.card h2 { font-size: 22px; margin-bottom: 10px; color: #fff;}
+.card p { font-size: 14px; margin-bottom: 15px; color: #fff;}
+.card button {
+  align-self: center; /* ensure button is centered */
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(135deg, #42d4ff, #0061ff);
+  transition: all 0.3s ease;
+  margin-top: 10px; /* optional spacing from text */
+}
+
+.card button:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #fff;
+  margin-top: auto;
+}
+
+/* =================== Responsive Design =================== */
+
+/* For screens ≤ 1068px (Laptops & Tablets Landscape) */
+@media (max-width: 1068px) {
+  .navbar {
+    padding: 12px 35px;
+  }
+
+  .navbar ul {
+    gap: 20px;
+  }
+
+  .header {
+    padding: 110px 20px 50px;
+  }
+
+  .header h1 {
+    font-size: 40px;
+  }
+
+  .header p {
+    font-size: 18px;
+  }
+
+  .cards-container {
+    gap: 25px;
+    padding: 0 30px 60px 30px;
+  }
+
+  .card {
+    width: 240px;
+    padding: 20px;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  .card p {
+    font-size: 14px;
+  }
+
+  .card button {
+    font-size: 14px;
+  }
+}
+
+/* For screens ≤ 768px (Tablets Portrait & Small Laptops) */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px 25px;
+    text-align: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .header {
+    padding: 90px 20px 40px;
+  }
+
+  .header h1 {
+    font-size: 32px;
+  }
+
+  .header p {
+    font-size: 16px;
+  }
+
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 15px 40px;
+  }
+
+  .card {
+    width: 85%;
+    padding: 20px;
+  }
+
+  .card button {
+    width: 100%;
+    padding: 12px;
+  }
+
+  footer {
+    font-size: 14px;
+  }
+}
+
+/* For screens ≤ 480px (Mobile Devices) */
+@media (max-width: 480px) {
+  .navbar ul {
+    gap: 8px;
+  }
+
+  .navbar ul li a {
+    font-size: 14px;
+  }
+
+  .header {
+    padding: 80px 15px 30px;
+  }
+
+  .header h1 {
+    font-size: 26px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  .card {
+    width: 90%;
+    padding: 18px;
+  }
+
+  .card h2 {
+    font-size: 18px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+  .card button {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,527 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ================= BODY ================= */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: url('announcement.png') center/cover no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: -1;
+}
+
+/* ================= Navbar ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  align-items: center;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li a,
+.navbar ul li summary {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.navbar ul li a:hover,
+.navbar ul li summary:hover {
+  color: #ffeb3b;
+}
+
+.navbar ul li a.active {
+  color: #ffeb3b;
+  font-weight: 700;
+}
+
+/* ================= Dropdown (Smooth Linear Animation) ================= */
+.navbar ul li details {
+  position: relative;
+}
+
+.navbar ul li details summary {
+  list-style: none;
+}
+
+.navbar ul li details summary::after {
+  content: " ▾";
+  font-size: 12px;
+  transition: transform 0.3s ease;
+}
+
+.navbar ul li details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown container */
+.navbar ul li details ul {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  border-radius: 6px;
+  min-width: 180px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Show dropdown when open */
+.navbar ul li details[open] ul {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Dropdown links */
+.navbar ul li details ul li a {
+  padding: 8px 16px;
+  display: block;
+  font-weight: 500;
+  color: #fff;
+  transition: background 0.3s ease;
+}
+
+.navbar ul li details ul li a:hover {
+  background: rgba(255,255,255,0.2);
+  color: #ffeb3b;
+  border-radius: 6px;
+}
+
+/* ================= HEADER ================= */
+.header {
+  text-align: center;
+  padding: 120px 20px 40px;
+}
+
+.header h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #ffeb3b;
+}
+
+.header p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ================= ADMISSION FORM ================= */
+.form-container {
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+}
+
+#admitForm {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: 0.3s ease;
+}
+
+#admitForm:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-3px);
+}
+
+#admitForm label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+#admitForm input,
+#admitForm select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 5px;
+  outline: none;
+  font-size: 15px;
+  color: #000;
+}
+
+#admitForm button {
+  width: 100%;
+  margin-top: 25px;
+  background: #ffeb3b;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#admitForm button:hover {
+  background: #fdd835;
+}
+
+/* ================= MANAGEMENT SECTION ================= */
+.manage-users-section {
+  margin: 40px auto;
+  padding: 20px;
+  width: 90%;
+  max-width: 1200px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.manage-users-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #ffeb3b;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.filters label {
+  font-weight: 600;
+}
+
+.filters input,
+.filters select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  color: #000;
+}
+
+/* ================= TABLE ================= */
+#usersTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+#usersTable th,
+#usersTable td {
+  padding: 12px 15px;
+}
+
+#usersTable th {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffeb3b;
+}
+
+#usersTable tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#usersTable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#usersTable button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#usersTable button:first-child {
+  background: #4caf50;
+  color: #fff;
+}
+
+#usersTable button:first-child:hover {
+  background: #45a049;
+}
+
+#usersTable button:last-child {
+  background: #f44336;
+  color: #fff;
+}
+
+#usersTable button:last-child:hover {
+  background: #e53935;
+}
+
+/* ================= MODAL ================= */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.modal-content h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #ffeb3b;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 5px;
+  outline: none;
+  color: #000;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  margin: 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-buttons button[type="submit"] {
+  background: #ffeb3b;
+  color: #000;
+}
+
+.modal-buttons button[type="submit"]:hover {
+  background: #fdd835;
+}
+
+.modal-buttons button[type="button"] {
+  background: #f44336;
+  color: #fff;
+}
+
+.modal-buttons button[type="button"]:hover {
+  background: #e53935;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  color: #fff;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+/* ====== For laptops and small desktops (≤1024px) ====== */
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 12px 30px;
+  }
+
+  .navbar ul {
+    gap: 15px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+  }
+
+  #admitForm {
+    max-width: 550px;
+    padding: 30px;
+  }
+
+  .manage-users-section {
+    width: 95%;
+  }
+
+  #usersTable th,
+  #usersTable td {
+    padding: 10px;
+  }
+}
+
+/* ====== For tablets (≤768px) ====== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px;
+  }
+
+  .navbar ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .header {
+    padding: 100px 15px 30px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+
+  .form-container {
+    padding: 20px;
+  }
+
+  #admitForm {
+    width: 100%;
+    padding: 25px;
+  }
+
+  .manage-users-section {
+    padding: 15px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #usersTable th,
+  #usersTable td {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 25px;
+  }
+}
+
+/* ====== For mobile phones (≤480px) ====== */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 8px 15px;
+  }
+
+  .navbar .logo {
+    font-size: 1.2rem;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header p {
+    font-size: 14px;
+  }
+
+  #admitForm {
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  #admitForm input,
+  #admitForm select {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  #admitForm button {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .manage-users-section {
+    padding: 10px;
+    width: 100%;
+  }
+
+  #usersTable th,
+  #usersTable td {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  footer {
+    font-size: 12px;
+  }
+}

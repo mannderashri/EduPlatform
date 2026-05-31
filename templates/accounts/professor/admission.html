@@ -1,0 +1,327 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPlatform | Admission Management</title>
+  <link rel="stylesheet" href="{% static 'Professor/admission.css' %}">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="logo">EduPlatform</div>
+    <ul>
+      <li><a href="{% url 'accounts:professor_redirect' %}">Dashboard</a></li>
+
+      <!-- Notice Dropdown -->
+      <li>
+        <details>
+          <summary>Notice </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_view_announcements' %}">Authority Announcement</a></li>
+            <li><a href="{% url 'accounts:professor_make_announcements' %}">Make Announcement</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Course Dropdown -->
+      <li>
+        <details>
+          <summary>Course </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_materials' %}">Materials</a></li>
+            <li><a href="{% url 'accounts:professor_tasks' %}">Tasks</a></li>
+            <li><a href="{% url 'accounts:professor_submission' %}">Student Submissions</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- Student Service Dropdown -->
+      <li>
+        <details>
+          <summary>Student Service </summary>
+          <ul>
+            <li><a href="{% url 'accounts:professor_admission' %}" class="active">Admission</a></li>
+            {% comment %} <li><a href="{% url 'accounts:professor_concern' %}">Concern</a></li> {% endcomment %}
+          </ul>
+        </details>
+      </li>
+
+      <li><a href="{% url 'accounts:professor_profile' %}">Profile</a></li>
+      <li><a href="{% url 'accounts:professor_logout' %}" id="logoutBtn">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <h1>Manage Student Admissions</h1>
+    <p>Add, update, filter, and manage student details dynamically.</p>
+  </header>
+
+  {% if messages %}
+    <div style="padding:10px;margin:10px;">
+      {% for message in messages %}
+        <div style="background:{% if message.tags == 'success' %}#4CAF50{% else %}#f44336{% endif %};color:white;padding:8px;border-radius:5px;margin-bottom:6px;">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- ========== ADMISSION FORM ========== -->
+  <section class="form-container">
+    <form id="admitForm" method="POST" action="{% url 'accounts:professor_admission_submit' %}">
+      {% csrf_token %}
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter full name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter email" required>
+
+      <label for="department">Department</label>
+      <select id="department" name="department" required>
+        <option value="">-- Select Department --</option>
+        <option>Computer Science</option>
+        <option>Information Technology</option>
+        <option>Electronics</option>
+        <option>Electrical</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+        <option>Biotechnology</option>
+        <option>Business Administration</option>
+        <option>Commerce</option>
+        <option>Economics</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Pharmacy</option>
+        <option>Medical</option>
+        <option>Agriculture</option>
+        <option>Law</option>
+        <option>Arts</option>
+        <option>Education</option>
+        <option>Other</option>
+      </select>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Set password">
+
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- ========== MANAGEMENT SECTION ========== -->
+  <section class="manage-users-section">
+    <h2>All Students</h2>
+    <form method="GET" class="filters" style="background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);padding:20px;border-radius:12px;margin-bottom:20px;">
+      <div style="flex:1;min-width:200px;">
+        <label for="search" style="display:block;margin-bottom:6px;font-weight:600;">Search:</label>
+        <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search by name or email" style="width:100%;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);">
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <label for="department" style="display:block;margin-bottom:6px;font-weight:600;">Department:</label>
+        <select name="department" style="width:100%;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);">
+          <option value="">All Departments</option>
+          {% for dept in departments %}
+            <option value="{{ dept.id }}" {% if request.GET.department == dept.id|stringformat:"s" %}selected{% endif %}>{{ dept.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div style="flex:1;min-width:200px;">
+        <label for="sort" style="display:block;margin-bottom:6px;font-weight:600;">Sort By:</label>
+        <select name="sort" style="width:100%;padding:10px;border-radius:6px;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.15);">
+          <option value="name_asc" {% if request.GET.sort == 'name_asc' or not request.GET.sort %}selected{% endif %}>Name (A-Z)</option>
+          <option value="name_desc" {% if request.GET.sort == 'name_desc' %}selected{% endif %}>Name (Z-A)</option>
+          <option value="email_asc" {% if request.GET.sort == 'email_asc' %}selected{% endif %}>Email (A-Z)</option>
+          <option value="email_desc" {% if request.GET.sort == 'email_desc' %}selected{% endif %}>Email (Z-A)</option>
+          <option value="dept_asc" {% if request.GET.sort == 'dept_asc' %}selected{% endif %}>Department (A-Z)</option>
+          <option value="dept_desc" {% if request.GET.sort == 'dept_desc' %}selected{% endif %}>Department (Z-A)</option>
+          <option value="date_desc" {% if request.GET.sort == 'date_desc' %}selected{% endif %}>Recently Added</option>
+          <option value="date_asc" {% if request.GET.sort == 'date_asc' %}selected{% endif %}>Oldest First</option>
+        </select>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:end;">
+        <button type="submit" style="padding:10px 24px;background:#4CAF50;color:white;border:none;border-radius:6px;font-weight:600;cursor:pointer;">Apply</button>
+        <a href="{% url 'accounts:professor_admission' %}" style="padding:10px 24px;background:rgba(255,255,255,0.2);color:white;border:none;border-radius:6px;font-weight:600;text-decoration:none;display:inline-block;">Reset</a>
+      </div>
+    </form>
+    <div class="filters" style="display:none;">
+      <label for="searchInput">Search:</label>
+      <input type="text" id="searchInput" placeholder="Search by name or email">
+
+      <label for="departmentFilter">Department:</label>
+      <select id="departmentFilter">
+        <option value="all">All</option>
+        <option>Computer Science</option>
+        <option>Information Technology</option>
+        <option>Electronics</option>
+        <option>Electrical</option>
+        <option>Mechanical</option>
+        <option>Civil</option>
+        <option>Biotechnology</option>
+        <option>Business Administration</option>
+        <option>Commerce</option>
+        <option>Economics</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Pharmacy</option>
+        <option>Medical</option>
+        <option>Agriculture</option>
+        <option>Law</option>
+        <option>Arts</option>
+        <option>Education</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Update</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+        <tbody>
+          {% for stud in students %}
+            <tr>
+              <td>{{ stud.name }}</td>
+              <td>{{ stud.user.username }}</td>
+              <td>{% if stud.department %}{{ stud.department.name }}{% else %}-{% endif %}</td>
+              <td>{{ stud.email }}</td>
+              <td>
+                <button type="button" onclick="openUpdateStudent({{ stud.id }}, '{{ stud.name|escapejs }}', '{{ stud.email|escapejs }}', '{{ stud.department.name|default:''|escapejs }}')" style="padding:8px 16px;background:#2196F3;color:white;border:none;border-radius:4px;cursor:pointer;">Edit</button>
+              </td>
+              <td>
+                <button type="button" onclick="removeStudent({{ stud.id }}, '{{ stud.name|escapejs }}')" style="padding:8px 16px;background:#f44336;color:white;border:none;border-radius:4px;cursor:pointer;">Remove</button>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5">No students found.</td></tr>
+          {% endfor %}
+        </tbody>
+    </table>
+  </section>
+
+  <!-- ========== UPDATE MODAL ========== -->
+  <div id="updateModal" class="modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;">
+    <div class="modal-content" style="background:#1a1a2e;padding:40px;max-width:600px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.5);">
+      <h3 style="color:#fff;margin-bottom:25px;font-size:24px;">Update Student</h3>
+      <form id="updateForm" style="display:flex;flex-direction:column;gap:20px;">
+        <input type="hidden" id="updateId">
+
+        <div>
+          <label style="display:block;color:#fff;margin-bottom:8px;font-weight:500;">Name:</label>
+          <input type="text" id="updateName" required style="width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#2a2a3e;color:#fff;font-size:14px;">
+        </div>
+
+        <div>
+          <label style="display:block;color:#fff;margin-bottom:8px;font-weight:500;">Email:</label>
+          <input type="email" id="updateEmail" required style="width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#2a2a3e;color:#fff;font-size:14px;">
+        </div>
+
+        <div>
+          <label style="display:block;color:#fff;margin-bottom:8px;font-weight:500;">Department:</label>
+          <select id="updateDept" required style="width:100%;padding:12px;border:1px solid #444;border-radius:8px;background:#2a2a3e;color:#fff;font-size:14px;">
+            {% for dept in departments %}
+              <option>{{ dept.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div style="display:flex;gap:15px;margin-top:10px;">
+          <button type="submit" style="flex:1;padding:12px;background:#4CAF50;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:600;">Save</button>
+          <button type="button" onclick="closeUpdate()" style="flex:1;padding:12px;background:#f44336;color:white;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:600;">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>EduPlatform &copy; 2025 | Developed By <a href="https://www.linkedin.com/in/milanparmar2006/"> Milan Parmar </a></p>
+  </footer>
+
+  <script>
+function openUpdateStudent(id, name, email, deptName) {
+  document.getElementById('updateId').value = id;
+  document.getElementById('updateName').value = name;
+  document.getElementById('updateEmail').value = email;
+  const deptSelect = document.getElementById('updateDept');
+  for (let i = 0; i < deptSelect.options.length; i++) {
+    if (deptSelect.options[i].value === deptName || deptSelect.options[i].text === deptName) {
+      deptSelect.selectedIndex = i;
+      break;
+    }
+  }
+  document.getElementById('updateModal').style.display = 'flex';
+}
+
+function closeUpdate() {
+  document.getElementById('updateModal').style.display = 'none';
+}
+
+document.getElementById('updateForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const formData = new FormData();
+  formData.append('student_id', document.getElementById('updateId').value);
+  formData.append('name', document.getElementById('updateName').value);
+  formData.append('email', document.getElementById('updateEmail').value);
+  formData.append('department', document.getElementById('updateDept').value);
+  formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+  
+  fetch('{% url "accounts:professor_student_update" %}', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      alert('Student updated successfully!');
+      location.reload();
+    } else {
+      alert('Error: ' + (data.error || 'Unknown error'));
+    }
+  });
+});
+
+function removeStudent(id, name) {
+  if (confirm(`Are you sure you want to remove ${name}? This action cannot be undone.`)) {
+    const formData = new FormData();
+    formData.append('student_id', id);
+    formData.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+    
+    fetch('{% url "accounts:professor_student_delete" %}', {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        alert('Student removed successfully!');
+        location.reload();
+      } else {
+        alert('Error: ' + (data.error || 'Unknown error'));
+      }
+    });
+  }
+}
+
+const logoutBtn = document.getElementById('logoutBtn');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (confirm('Are you sure you want to logout?')) {
+      window.location.href = logoutBtn.href;
+    }
+  });
+}
+  </script>
+</body>
+</html>
